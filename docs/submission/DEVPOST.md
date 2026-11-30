@@ -109,7 +109,7 @@ Kiro (specs, steering, hooks, custom agents, MCP), Kiro CLI and IDE, Node.js (24
 
 ## Submission video
 
-Watch the demo on YouTube: https://youtu.be/2V0pssU_VpY. It runs **2:56**, under the 3-minute limit, with English narration and burned-in English subtitles, and follows the [The Case of the Vanishing Order](../DEMO_VIDEO.md) story.
+Watch the demo on YouTube: https://youtu.be/2V0pssU_VpY. It runs **2:56**, under the 3-minute limit, with English narration and burned-in English subtitles, and follows [The Case of the Vanishing Order](../DEMO_VIDEO.md) story.
 
 ## Try it out
 
