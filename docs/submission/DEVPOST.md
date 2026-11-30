@@ -4,7 +4,7 @@
 
 ## Elevator pitch
 
-**Your AI agent thinks the database change is safe. JustRunMe proves whether it is.** A hidden PostgreSQL trigger silently deletes a customer order. JustRunMe catches the loss before the real run, blocks the dangerous change, executes a verified safe alternative, and proves recovery with signed evidence. **Rehearse. Run. Recover.**
+**Your AI agent thinks the database change is safe. JustRunMe rehearses it on a disposable copy, blocks hidden data loss, and proves recovery with signed receipts.** A hidden PostgreSQL trigger silently deletes a customer order. **Rehearse. Run. Recover.**
 
 **The demo to watch:** `node src/cli/index.js judge --hidden-trigger --text` — real PostgreSQL in Docker, orders **3 → 2**, **DENY DATA_LOSS**, then **SAFE (0 orders lost)**, a matching real run and **RECOVERED** undo. [Reproduce it](../JUDGE_QUICKSTART.md) · [Docker integration proof](../../test/demo-judge.test.js).
 
@@ -109,7 +109,7 @@ Kiro (specs, steering, hooks, custom agents, MCP), Kiro CLI and IDE, Node.js (24
 
 ## Submission video
 
-The [planned 2:15 The Case of the Vanishing Order script](../DEMO_VIDEO.md) is **under the 3-minute limit** stated in the [submission checklist](CHECKLIST.md). The video has **not yet been recorded, publicly uploaded or submitted**, so the script is not a substitute for the required public video.
+We recorded our demo and made it public on YouTube: https://youtu.be/2V0pssU_VpY. The final cut runs **2:56**, under the 3-minute limit, with English narration and burned-in English subtitles. It follows [The Case of the Vanishing Order](../DEMO_VIDEO.md) story; the final cut is longer than the planned 2:15 script. We have not yet submitted the Devpost entry.
 
 ## Try it out
 
@@ -127,6 +127,6 @@ Sources (internal; remove this section before pasting into Devpost):
 - Gate test corpus and its scope (13 denied, 1 allowed; not rehearsals): docs/EXAMPLES.md; test/gate-examples.test.js
 - Recorded Chaos Twin recovery, signed receipt, original CLI verification and portable signature check: docs/evidence/chaos-live-2026-11-20/README.md; docs/evidence/chaos-live-2026-11-20/chaos.json; docs/evidence/chaos-live-2026-11-20/verify.json
 - Fresh-clone judge timings (both Docker image cached): [docs/submission/RECORDING_RUNBOOK.md](RECORDING_RUNBOOK.md); README.md for npm ci and judge command
-- Frankenstein category, video under 3 minutes and missing public upload: docs/submission/CHECKLIST.md; docs/DEMO_VIDEO.md (2:15 The Case of the Vanishing Order script)
+- Frankenstein category, video under 3 minutes and public upload: docs/submission/CHECKLIST.md; docs/DEMO_VIDEO.md (2:15 The Case of the Vanishing Order script)
 - Dependencies: package.json; demo/docker-compose.yml
 -->

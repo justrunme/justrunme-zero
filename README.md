@@ -1,6 +1,8 @@
 # JustRunMe — Rehearse. Run. Recover.
 
-**Your AI agent thinks the database change is safe. JustRunMe proves whether it is.** A hidden PostgreSQL trigger silently deletes a customer order. JustRunMe catches the loss **before the real run**, blocks the dangerous change, executes a verified safe alternative, and proves recovery with signed evidence. **Rehearse. Run. Recover.**
+**Your AI agent thinks the database change is safe. JustRunMe rehearses it on a disposable copy, blocks hidden data loss, and proves recovery with signed receipts.** A hidden PostgreSQL trigger silently deletes a customer order. **Rehearse. Run. Recover.**
+
+**Demo video (2:56):** https://youtu.be/2V0pssU_VpY
 
 **Built for** developers and teams using Kiro agents to change PostgreSQL-backed applications. [The hidden-trigger scenario](docs/JUDGE_QUICKSTART.md) runs against real PostgreSQL in Docker: **orders 3 → 2 · DENY DATA_LOSS → SAFE (0 lost) → RECOVERED**. [Judge integration tests](test/demo-judge.test.js) exercise this path.
 
