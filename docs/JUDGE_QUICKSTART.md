@@ -1,8 +1,24 @@
-# Fresh-clone judge quickstart (Mac, 23 November 2026)
+# Fresh-clone judge quickstart (Mac, 1 December 2026)
 
-## Current main check (23 November 2026, `6ccfdf3792636f311c3b74c305552733634f2022`)
+## Current main check (1 December 2026, `7f87fa1146b4eacdcfa613cfb99608cd350879a0`)
 
-A new `git clone --branch main --single-branch` of current `origin/main` passed the full judge path on **macOS arm64**, Node **v26.13.1**, npm **11.20.0**, Docker client/server **28.4.0**. The `postgres:16.3-alpine` image was **already cached**.
+A new `git clone --branch main --single-branch` of current `origin/main` passed the full judge path on **macOS arm64**, Node **v24.22.3**, npm **11.19.1**, Docker client/server **28.4.0**. The `postgres:16.3-alpine` image was **already cached** as `linux/arm64`. `DOCKER_DEFAULT_PLATFORM` was **unset**. Linux CI on the same commit produced the same `JRM_DOCKER_TESTS=1` totals ([run](https://github.com/justrunme/justrunme-zero/actions/runs/46459910722)).
+
+| Command (fresh clone, in order) | Exit | Measured wall time | Key evidence |
+| --- | ---: | ---: | --- |
+| `npm ci` | 0 | 0.64 s | 6 packages, 0 vulnerabilities |
+| `node src/cli/index.js judge --text` | 0 | 39.35 s | `judge: ok (exit 0)`; `PASS in 39.3 s (budget 60 s, enforced)`; `receipts verified: 8, mismatches: 0, policy violations: 0` |
+| `node src/cli/index.js judge --hidden-trigger --text` | 0 | 65.54 s | `judge: ok (exit 0)`; `PASS in 65.5 s (budget 90 s, enforced)`; `hidden trigger patches_release_sold_out: DATA LOSS, orders 3 -> 2`; `receipts verified: 16, mismatches: 0, policy violations: 0` |
+| `npm test` | 0 | 96.18 s | **714 tests, 714 passed, 0 failed, 0 skipped** (141 suites; 0 cancelled, 0 todo). Docker integration describes were skipped (`needs Linux or JRM_DOCKER_TESTS=1`) and are not in this count. |
+| `JRM_DOCKER_TESTS=1 npm run test:report -- --out docs/test-report.json` | 0 | 1211.96 s | **795 passed, 0 failed, 0 skipped**, Node v24.22.3, clean tree. Same suite as `JRM_DOCKER_TESTS=1 npm test`, plus the written report. |
+
+The Console and the standalone one-byte tamper script were **not** rerun in this check. The 23 November measurements of those steps remain in the historical block below.
+
+*Wall times for `npm ci`, both judge commands and the test suites are `/usr/bin/time -p` real seconds. The judge also printed 39.3 s and 65.5 s.*
+
+## Historical main check (23 November 2026, `6ccfdf3792636f311c3b74c305552733634f2022`)
+
+A new `git clone --branch main --single-branch` of then-current `origin/main` passed the full judge path on **macOS arm64**, Node **v26.13.1**, npm **11.20.0**, Docker client/server **28.4.0**. The `postgres:16.3-alpine` image was **already cached**.
 
 | Command (fresh clone, in order) | Exit | Measured wall time | Key evidence |
 | --- | ---: | ---: | --- |
@@ -13,7 +29,7 @@ A new `git clone --branch main --single-branch` of current `origin/main` passed 
 | `node src/cli/index.js console --judge-report judge.json` | Started, then stopped | HTTP probe | Printed `result.proof_chain_url` was present; its local HTTP endpoint returned **200**. The private token is deliberately not reproduced. |
 | One-byte tamper demonstration (throwaway copy; runbook Node script) | 0 / 30 / 0 | under 1 s total (whole script) | **CLEAN exit 0**, **TAMPERED exit 30**, **RESTORED exit 0** |
 
-The **708 passed** result is from plain `npm test`; the README's **730 passed** result used `JRM_DOCKER_TESTS=1 npm test` at commit `59336da`.
+The **708 passed** result is from plain `npm test` at `6ccfdf3`. A separate **730 passed** figure previously quoted in the README used `JRM_DOCKER_TESTS=1 npm test` at `59336dac2a1630759d3f294f8f2eb672a1ea0519`, which is the head of PR #60, **not** a commit on `main`. That figure is historical only and is not a current-main claim.
 
 The Console was stopped after the HTTP probe. Cleanup checks of `docker ps -a`, `docker network ls` and `docker volume ls` found **no `jrm-judge-*` resources**.
 
@@ -23,7 +39,7 @@ The Console was stopped after the HTTP probe. Cleanup checks of `docker ps -a`, 
 
 The following results are retained as revision-specific history, **not current-main measurements**. The original full judge run was on `de256225e4936ad38955c7cbd0b9eb917ce20ea6`; a separate `npm ci`/`npm test` run was on `0ea290b97be9bc199fa802f61bd0f6043a005950`. They must not be combined into one run.
 
-## Prerequisites observed
+## Prerequisites observed (23 November 2026 check at `6ccfdf3`)
 
 - macOS arm64; Node.js **v26.13.1**, npm **11.20.0**; Docker CLI and daemon **28.4.0**.
 - Docker Desktop/daemon was running and the `postgres:16.3-alpine` image was already available as `linux/arm64`.
@@ -96,10 +112,10 @@ The [recording runbook](submission/RECORDING_RUNBOOK.md) reproduces the receipt-
 
 ## Troubleshooting and gaps found
 
-1. **Full test suite passed on Node 26 in both historical and current checks.** The historical clone at `de25622` passed 573/573 tests (exit 0, 117 s); current main `6ccfdf3` passed 708/708 (exit 0, 127 s). The earlier 10 live-run failures recorded against `316625a` are no longer reproduced. This confirms the tested revision and environment, not every platform or future revision.
+1. **Full test suite results are revision-specific.** Current main `7f87fa1` (1 December 2026, macOS arm64, Node v24.22.3) passed **714/714** for plain `npm test` (exit 0, 96.18 s) and **795/795** for `JRM_DOCKER_TESTS=1 npm test` (exit 0, 1211.96 s); Linux CI on the same commit also reported 795/0/0. The 23 November check at `6ccfdf3` passed 708/708 on Node 26 (exit 0, 127 s). The historical clone at `de25622` passed 573/573 tests (exit 0, 117 s). The earlier 10 live-run failures recorded against `316625a` are no longer reproduced. This confirms the tested revision and environment, not every platform or future revision.
 2. **README now gives a one-line judge start:** `npm ci && node src/cli/index.js judge --text` near the top. Its “Try the judge demo” section also shows `npm ci`, `judge --text`, and `console` together. `npm test` remains in the separate Development section; a judge seeking full-suite verification still needs to locate it. This document retains the measured fresh-checkout evidence without changing README.
 3. **Docker is mandatory for judge mode.** The checks had a local daemon and cached image, so first-time image pull time and no-Docker error output were **not** measured. The 60-second budget was enforced here because the image was cached.
-4. **Node version coverage is limited.** Node 26.13.1 passed the current full npm test command; Node 24.22.3 passed the equivalent direct Node test invocation. Other versions and platforms were not tested in this fresh clone.
+4. **Node version coverage is limited.** Node v24.22.3 passed the 1 December `npm ci`, both judge commands, plain `npm test` and `JRM_DOCKER_TESTS=1 npm test` on this fresh clone. The 23 November check used Node 26.13.1 for the full `npm test` command. Other versions and platforms were not retested in the 1 December clone.
 5. **No browser UI acceptance test was performed.** HTTP 200 confirms that the Console served HTML, not that its interactive workflows were exercised.
 
 ## Historical cleanup (`de25622`)

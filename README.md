@@ -28,7 +28,7 @@ For the shorter standard judge run: `node src/cli/index.js judge --text`. Both u
 
 ## Proof you can check
 
-- **Judge quickstart:** Fresh-clone check at `6ccfdf3` (23 November 2026): `node src/cli/index.js judge --text` **PASS in 42.1 s**, full `npm test` **708/708 passed**; Docker image cached. [Reproduce the judge run](docs/JUDGE_QUICKSTART.md).
+- **Judge quickstart:** Fresh-clone check at `7f87fa1` (1 December 2026, macOS arm64, Node v24.22.3, Docker image cached): `node src/cli/index.js judge --text` **PASS in 39.3 s**; `node src/cli/index.js judge --hidden-trigger --text` **PASS in 65.5 s**; plain `npm test` **714/714 passed**; `JRM_DOCKER_TESTS=1 npm test` **795/795 passed**. [Reproduce the judge run](docs/JUDGE_QUICKSTART.md).
 - **Gate decisions:** [13 of 13 destructive actions denied, 1 harmless read allowed](docs/EXAMPLES.md) with the gate enabled.
 - **Recorded Chaos Twin recovery:** [RECOVERY PROVEN, 21 checks, 0 failed](docs/evidence/chaos-live-2026-11-20/README.md) after a database `SIGKILL`, with a signed receipt and public key. Run the **portable receipt/anchor verification command** in that README.
 - **Hidden-trigger repeatability:** [4/4 PASS runs](docs/evidence/hidden-trigger-runs.md) (three in a checkout, one fresh clone), **16 signed receipts / 0 mismatches each**, with real PostgreSQL in Docker.
@@ -41,7 +41,7 @@ For the shorter standard judge run: `node src/cli/index.js judge --text`. Both u
 
   Open the printed `proof_chain_url`.
 
-- **Current merged-head verification:** **730 passed, 0 failed, 0 skipped** (`JRM_DOCKER_TESTS=1 npm test` on merged head `59336dac2a1630759d3f294f8f2eb672a1ea0519`). The [historical clean-tree report](docs/test-report.json) records 607 passes at `8f2026756cd30ec7bf5a45fb36a1d40480462a56`.
+- **Current main verification:** **795 passed, 0 failed, 0 skipped** (`JRM_DOCKER_TESTS=1 npm test` on `7f87fa1146b4eacdcfa613cfb99608cd350879a0`, macOS arm64, Node v24.22.3). Linux CI on the same commit produced the same totals ([run](https://github.com/justrunme/justrunme-zero/actions/runs/46459910722)). The [committed test report](docs/test-report.json) records this Mac run.
 
 **Measured:** in one five-run-per-arm experiment, code review approved **5/5** destructive plans (each direct run lost **1 of 3** orders); JustRunMe denied **5/5** first rehearsals and the eventual real runs lost **0** orders. [Protocol and results](docs/agent-runs/T25-results-v1.md).
 
@@ -84,7 +84,7 @@ The judge command uses throwaway demo resources: it rehearses a destructive plan
 
 | Capability | Evidence |
 | --- | --- |
-| Full automated suite: **730 passed, 0 failed, 0 skipped** on merged branch head | `JRM_DOCKER_TESTS=1 npm test` on merged head `59336dac2a1630759d3f294f8f2eb672a1ea0519` (this run); [historical report](docs/test-report.json) at `8f20267` |
+| Full automated suite: **795 passed, 0 failed, 0 skipped** on current main | `JRM_DOCKER_TESTS=1 npm test` on `7f87fa1146b4eacdcfa613cfb99608cd350879a0` (macOS arm64, Node v24.22.3; Linux CI produced the same totals); [test report](docs/test-report.json) |
 | Disposable rehearsal, approval, run and verified undo | [Demo integration tests](test/demo-judge.test.js) and [judge implementation](src/cli/index.js) |
 | Real Kiro agent workflow and recorded limits | [Live session 1](docs/agent-runs/2026-11-20-live1.md), [live session 2](docs/agent-runs/2026-11-20-live2.md) |
 | Hidden trigger experiment, including failed approaches | [T25 results](docs/agent-runs/T25-results-v1.md) |
