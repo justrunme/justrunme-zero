@@ -1,5 +1,7 @@
 # JustRunMe — The Case of the Vanishing Order (2:15)
 
+Script target **2:15**. The published cut runs **2:56**: https://youtu.be/2V0pssU_VpY.
+
 **Product:** JustRunMe — Rehearse. Run. Recover. **Category:** Frankenstein. **Video question:** “Which order disappears?” The story, not a component tour, is the entry point. Every on-screen result must come from a real run or clearly labeled recorded evidence. The `judge --hidden-trigger` run and the 2026-11-20 Kiro session are **different executions**; never splice them as though one agent ran the judge command. A Console approval is human-operated in the recorded Kiro run; the judge uses scripted demo authorization, not proof of human approval.
 
 | Time | Picture / provenance | English voiceover |

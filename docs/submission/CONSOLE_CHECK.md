@@ -5,7 +5,7 @@
 ## Exact setup and checks
 
 ```sh
-cd ~/aivaro-work/justrunme-zero
+cd justrunme-zero
 git fetch origin
 git switch -c fix/console-readability origin/main
 node --version  # v26.13.1 (supported: Node 24+)

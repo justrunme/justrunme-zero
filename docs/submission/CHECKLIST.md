@@ -1,8 +1,8 @@
 # Kiroween 2026 — JustRunMe submission compliance checklist
 
-Audited **2026-11-21**, against `origin/main` at `6bc2e3fa928bce81a3a3a2b6c95ae96473d1dbb4`. **Met** means evidenced in that revision, not that a Devpost submission has been made. **Andrey-only** requires an account, identity, or publishing action. No publication or submission was performed.
+Re-checked **2026-12-01**, against `origin/main` at `7f87fa1146b4eacdcfa613cfb99608cd350879a0`. **Met** means evidenced in that revision, not that a Devpost submission has been made. **Andrey-only** requires an account, identity, or publishing action. No publication or submission was performed.
 
-Official sources: [Rules](https://kiroween.devpost.com/rules) (sections 1, 3–5, Project Requirements, Submission Requirements, Testing, Language Requirements); [Overview](https://kiroween.devpost.com/) (Requirements, What to Submit, bonus categories); [Resources](https://kiroween.devpost.com/resources) (could not independently retrieve; do not infer additional rules). The official Rules and Overview were available through indexed web results on November 21; direct access from the Mac returned HTTP 403. Recheck live pages before submitting, especially any amendments.
+Official sources: [Rules](https://kiroween.devpost.com/rules) (sections 1, 3–5, Project Requirements, Submission Requirements, Testing, Language Requirements); [Overview](https://kiroween.devpost.com/) (Requirements, What to Submit, bonus categories); [Resources](https://kiroween.devpost.com/resources). On 1 December 2026 a Linux host retrieved HTTP 200 for Rules, Overview and Resources. Recheck live pages before submitting, especially any amendments.
 
 | Requirement (official source) | Status | Evidence / next action |
 | --- | --- | --- |
@@ -33,4 +33,4 @@ Official sources: [Rules](https://kiroween.devpost.com/rules) (sections 1, 3–5
 4. **Claims and provenance:** paste the Kiro-use write-up; review the updated `docs/THIRD_PARTY.md` component inventory and notice and redistribution obligations, and personally confirm originality, rights and sponsor eligibility; select Frankenstein and only eligible bonuses.
 5. **Optional enhancements:** decide whether to publish blog/social bonus entries within the permitted period. No bonus is required for the main category.
 
-This is a **requirements audit**, not a legal eligibility certification or evidence of Devpost submission. The Resources/FAQ content could not be verified; do not assume it adds or removes requirements.
+This is a **requirements audit**, not a legal eligibility certification or evidence of Devpost submission. Reachability of the Resources page is not a substitute for reading every stated requirement; do not assume it adds or removes requirements.
