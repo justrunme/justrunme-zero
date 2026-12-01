@@ -127,6 +127,6 @@ Sources (internal; remove this section before pasting into Devpost):
 - Gate test corpus and its scope (13 denied, 1 allowed; not rehearsals): docs/EXAMPLES.md; test/gate-examples.test.js
 - Recorded Chaos Twin recovery, signed receipt, original CLI verification and portable signature check: docs/evidence/chaos-live-2026-11-20/README.md; docs/evidence/chaos-live-2026-11-20/chaos.json; docs/evidence/chaos-live-2026-11-20/verify.json
 - Fresh-clone judge timings (both Docker image cached): [docs/submission/RECORDING_RUNBOOK.md](RECORDING_RUNBOOK.md); README.md for npm ci and judge command
-- Frankenstein category, video under 3 minutes and public upload: docs/submission/CHECKLIST.md; docs/DEMO_VIDEO.md (2:15 The Case of the Vanishing Order script)
+- Frankenstein category, video under 3 minutes and public upload: docs/submission/CHECKLIST.md; docs/DEMO_VIDEO.md (The Case of the Vanishing Order script; the published cut is 2:56)
 - Dependencies: package.json; demo/docker-compose.yml
 -->

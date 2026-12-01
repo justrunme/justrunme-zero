@@ -1,6 +1,6 @@
 # JustRunMe — recording dry-run and operator checklist
 
-Historical dry run on a fresh `origin/main` clone at **`0ea290b97be9bc199fa802f61bd0f6043a005950`**, 21 November 2026 (Node v26.13.1, Docker daemon available). This identifies the source revision used for the dry run, not necessarily the current main HEAD. The Vanishing Order cue sheet below has not yet been dry-run. Follow `docs/DEMO_VIDEO.md` for the narration and timing. **The Console is a signed recorded export, not a live Kiro run.** The judge command is a separate live demonstration.
+Historical dry run on a fresh `origin/main` clone at **`0ea290b97be9bc199fa802f61bd0f6043a005950`**, 21 November 2026 (Node v26.13.1, Docker daemon available). This identifies the source revision used for that dry run, not necessarily the current main HEAD. The video recorded from the cue sheet below is published at https://youtu.be/2V0pssU_VpY (2:56); the cue sheet is kept as the script behind that cut. This note does not claim a new dry run of the published cut. Follow `docs/DEMO_VIDEO.md` for the narration and timing. **The Console is a signed recorded export, not a live Kiro run.** The judge command is a separate live demonstration.
 
 ## Before recording
 
@@ -25,7 +25,7 @@ The primary source is `docs/DEMO_VIDEO.md`. Do not mix the recorded Kiro session
 
 **Pre-export review:** Pause at the DENIED frame with sound off: can a viewer tell where the order disappeared, whether the original target was touched, and what happens next? Ask two people to explain Order #2's journey. If they think the production order was deleted and then restored, fix the labels and edit before publishing. Check the final compressed export at normal playback size.
 
-**Optional footage:** The tamper-check recipe below remains available for Devpost supporting evidence or an alternate cut; it is **not** in the primary 2:15 video. Chaos Twin and test counts belong in the written submission unless the story remains intelligible.
+**Optional footage:** The tamper-check recipe below remains available for Devpost supporting evidence or an alternate cut; it is **not** in the primary video. Chaos Twin and test counts belong in the written submission unless the story remains intelligible.
 
 ## Optional tamper-check terminal footage (alternate cut)
 
@@ -62,7 +62,7 @@ writeFileSync(chainFile, original)
 show('RESTORED', verify())
 ```
 
-For manual terminal verification, the equivalent command is `JUSTRUNME_HOME=<throwaway-home> node src/cli/index.js verify --repo <throwaway-copy> --mission mission-t25v2-a`. The script was executed on the copy: CLEAN **exit 0** (`ok: true`, eight receipts); TAMPERED **exit 30**, `chain_findings` of `seq: 0 / receipt belongs to another mission`, `seq: 0 / signature does not verify`, and `seq: 1 / previous-hash link is broken`; RESTORED **exit 0** (`ok: true`, eight receipts). The byte at offset 30 is intentionally unchanged from `corruptChain()`; do not edit another offset. The recording shot itself is **Not yet dry-run**. Keep the temporary home and copy together; delete only this throwaway directory when finished.
+For manual terminal verification, the equivalent command is `JUSTRUNME_HOME=<throwaway-home> node src/cli/index.js verify --repo <throwaway-copy> --mission mission-t25v2-a`. The script was executed on the copy: CLEAN **exit 0** (`ok: true`, eight receipts); TAMPERED **exit 30**, `chain_findings` of `seq: 0 / receipt belongs to another mission`, `seq: 0 / signature does not verify`, and `seq: 1 / previous-hash link is broken`; RESTORED **exit 0** (`ok: true`, eight receipts). The byte at offset 30 is intentionally unchanged from `corruptChain()`; do not edit another offset. The published video at https://youtu.be/2V0pssU_VpY (2:56) was recorded from this cue sheet; this paragraph does not claim a new dry run of the tamper-check shot. Keep the temporary home and copy together; delete only this throwaway directory when finished.
 
 ## Script mismatches / production cautions
 
